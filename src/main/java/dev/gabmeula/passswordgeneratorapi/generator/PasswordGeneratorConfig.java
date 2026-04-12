@@ -1,39 +1,26 @@
 package dev.gabmeula.passswordgeneratorapi.generator;
 
-import java.security.InvalidParameterException;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
-public class PasswordGeneratorConfig {
-    
-    public int lenght;
-    public boolean includeUpper;
-    public boolean includeLower;
-    public boolean includeNumber;
-    public boolean includeSpecialChar;
+public record PasswordGeneratorConfig(
 
-    public PasswordGeneratorConfig(
-        int lenght,
-        boolean includeNumber,
-        boolean includeLower, 
-        boolean includeSpecialChar, 
-        boolean includeUpper
-    ){
-        
-        this.setLenght(lenght);
-        this.includeLower = includeLower;
-        this.includeNumber = includeNumber;
-        this.includeSpecialChar = includeSpecialChar;
-        this.includeUpper = includeUpper;
-    
-    }
+     @NotNull(message = "Password length is required")
+     @Min(value = 8, message = "Password must be at least 8 characters long")
+     @Max(value = 255, message = "Password cannot exceed 255 characters")
+     int lenght,
+     
+     @NotNull(message = "Please specify whether to include uppercase letters")
+     boolean includeUpper,
 
-    public void setLenght(int newLength){
+     @NotNull(message = "Please specify whether to include lowercase letters")
+     boolean includeLower,
+     
+     @NotNull(message = "Please specify whether to include number")
+     boolean includeNumber,
 
-        if (newLength < 8){
-            throw new InvalidParameterException("The Password Lenght is Minor than 8");
-        }
-
-        this.lenght = newLength;
-
-    }
-
-}
+     @NotNull(message = "Please specify whether to include symbols")
+     boolean includeSymbols
+) {
+} 
