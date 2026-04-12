@@ -1,5 +1,7 @@
 package generator;
 
+import java.security.InvalidParameterException;
+
 public class PasswordGeneratorConfig {
     
     public int lenght;
@@ -16,12 +18,22 @@ public class PasswordGeneratorConfig {
         boolean includeUpper
     ){
         
-        this.lenght = lenght;
+        this.setLenght(lenght);
         this.includeLower = includeLower;
         this.includeNumber = includeNumber;
         this.includeSpecialChar = includeSpecialChar;
         this.includeUpper = includeUpper;
     
+    }
+
+    public void setLenght(int newLength){
+
+        if (newLength < 8){
+            throw new InvalidParameterException("The Password Lenght is Minor than 8");
+        }
+
+        this.lenght = newLength;
+
     }
 
 }

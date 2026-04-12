@@ -1,7 +1,6 @@
 package generator;
 
-import java.security.InvalidParameterException;
-import java.security.SecureRandom;;
+import java.security.SecureRandom;
 
 public class PasswordGenerator {
     
@@ -10,87 +9,44 @@ public class PasswordGenerator {
     String NUMBERS = "0123456789";
     String SPECIALCHARTER = "@#!%";    
 
-    int lenght;
-    boolean includeUpper;
-    boolean includeLower;
-    boolean includeSpecialChar;
-    boolean includeNumber;
+    PasswordGeneratorConfig config;
     SecureRandom random;
 
+    String charPool;
+
     public PasswordGenerator(PasswordGeneratorConfig config){
-       setLenght(config.lenght);
-
-       this.includeLower = config.includeLower;
-       this.includeUpper = config.includeUpper;
-       this.includeSpecialChar = config.includeSpecialChar;
-       this.includeNumber = config.includeNumber;
-
+       this.config = config;
+       this.charPool = this.buildCharPool();
        this.random = new SecureRandom();
     }
 
-    public void setLenght(int newLength ){
-        if (newLength <= 8){
-            throw new InvalidParameterException("The password lenght is invalid");
-        }
-        this.lenght = newLength;
-        
-    }
-
     public String generate(){
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
 
-        for (int i = 0; i < lenght; i++){
-
-            sb = this.appendUpperChar(sb);
-            sb = this.appendLowerChar(sb);
-            sb = this.appendSpecialChar(sb);
-            sb = this.appendNumberChar(sb);
-
+        for (int i = 0; i < config.lenght; i++){
+           this.appendChar(sb);
         }
 
         return sb.toString();
     }
 
-    public StringBuffer appendLowerChar(StringBuffer sb){
-        if (!this.includeLower){
-            return sb;
-        }
+    private String buildCharPool(){
 
-        int lc = random.nextInt(LOWERLETTERS.length());
-        sb.append(LOWERLETTERS.charAt(lc));
+        StringBuilder charPool = new StringBuilder();
+        
+        if (config.includeLower) charPool.append(LOWERLETTERS);
+        if (config.includeNumber) charPool.append(NUMBERS);
+        if (config.includeUpper) charPool.append(UPPERLETTERS);
+        if (config.includeSpecialChar) charPool.append(SPECIALCHARTER);
 
-        return sb;
-    };
+        return charPool.toString();
 
-    public StringBuffer appendNumberChar(StringBuffer sb){
-        if (!this.includeNumber){
-            return sb;
-        }
+    }
 
-        int n = random.nextInt(NUMBERS.length());
-        sb.append(NUMBERS.charAt(n));
-
-        return sb;
-    };
-
-    public StringBuffer appendSpecialChar(StringBuffer sb){
-        if (!this.includeSpecialChar){
-            return sb;
-        }
-
-        int sc = random.nextInt(SPECIALCHARTER.length());
-        sb.append(SPECIALCHARTER.charAt(sc));
-
-        return sb;
-    };
-
-    public StringBuffer appendUpperChar(StringBuffer sb){
-        if (!this.includeUpper){
-            return sb;
-        }
-
-        int uc = random.nextInt(UPPERLETTERS.length());
-        sb.append(UPPERLETTERS.charAt(uc));
+    public StringBuilder appendChar(StringBuilder sb){
+        
+        int lc = random.nextInt(this.charPool.length());
+        sb.append(this.charPool.charAt(lc));
 
         return sb;
     };
